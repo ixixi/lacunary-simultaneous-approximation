@@ -1,44 +1,57 @@
 # Return times for lacunary sequences of rational powers
 
-[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+[Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · Yuri Odagiri
 
-This Lean 4 project computes two simultaneous approximation exponents for **every rational base greater than one** and **every integer ratio $g\ge2$** between consecutive exponents. The general proof uses a formalized finite-place subspace theorem. There is also an elementary proof for integer bases.
-
-Fix $g\ge2$ and put $c=g-1$. Write $x=a/b$ with coprime positive integers $a>b$. Let $\|y\|$ be the distance to the nearest integer. For positive integers $q$ and real $t>0$ define
+Every finite prefix of
 
 $$
-E_x(q)=\sup_{i\ge 0}\|q/x^{g^i}\|,\qquad
-R_x(t)=\min\{q\ge 1:E_x(q)\le e^{-t}\}.
+\frac23,\quad \left(\frac23\right)^3,\quad
+\left(\frac23\right)^9,\quad \left(\frac23\right)^{27},\quad \ldots
 $$
 
-The first exponent is $g^0=1$. Put $\sigma=\log(x)/\log(a)$ and $s_j=(cj+g)/g^{j+1}$. Choose $L\ge0$ with $s_{L+1}\le\sigma\le s_L$ and set
+has a common denominator. What is the least positive integer $q$ for which multiplying **every term of the infinite sequence** by $q$ brings it within $e^{-t}$ of an integer?
+
+For any rational $x=a/b>1$ in lowest terms and any integer $g\ge2$, write $\|y\|$ for distance to the nearest integer and set
 
 $$
-\kappa=L+\frac{L+1}{g^{L+1}\sigma-1}.
+E_x(q)=\sup_{i\ge 0}\|qx^{-g^i}\|,\qquad
+R_x(t)=\min\{q\in\mathbb Z_{\ge1}:E_x(q)\le e^{-t}\}\qquad(t>0).
 $$
 
-The set of limit points of $\log R_x(t)/t$ as $t\to\infty$ is **the entire interval** $[\kappa,\kappa+1]$. At a shared endpoint either choice of $L$ gives the same answer. The ordinary and uniform exponents are
+As $t\to\infty$, the limit points of $\log R_x(t)/t$ fill an interval $[\kappa,\kappa+1]$. **Its width is always one.** The base and the ratio $g$ determine where the interval lies. For $g=3$ and any integer base it is $[1/2,3/2]$. For the sequence above, Figure 1 plots the limiting value along $t_j=v3^j\log 3$. As $v$ varies, the graph has one jump of height one per period in $\log v$.
+
+The ordinary and uniform approximation exponents are the reciprocals of the two endpoints,
 
 $$
 \limsup_{q\to\infty}\frac{-\log E_x(q)}{\log q}=\frac1\kappa,\qquad
 \liminf_{Q\to\infty}\frac{-\log\min_{1\le q\le Q} E_x(q)}{\log Q}=\frac1{\kappa+1}.
 $$
 
-The ordinary exponent $\omega$ and the uniform exponent $\widehat\omega$ satisfy $\widehat\omega=\omega/(1+\omega)$. More precisely, set $v_*=(g^{L+1}\sigma-1)/(L+1)$ and fix $c/g<v\le c$. Along $t_j=vg^j\log a$ one has
+## Where the jump occurs
+
+Put $c=g-1$, $\sigma=\log(x)/\log(a)$ and $s_j=(cj+g)/g^{j+1}$. Choose an integer $L\ge0$ with $s_{L+1}\le\sigma\le s_L$. At a shared endpoint either choice gives the same value of
+
+$$
+\kappa=L+\frac{L+1}{g^{L+1}\sigma-1}.
+$$
+
+In particular, $\widehat\omega=\omega/(1+\omega)$ for the ordinary exponent $\omega$ and the uniform exponent $\widehat\omega$. To locate the jump, set $v_\ast=(g^{L+1}\sigma-1)/(L+1)$ and fix $c/g<v\le c$. Along $t_j=vg^j\log a$ one has
 
 $$
 \lim_{j\to\infty}\frac{\log R_x(t_j)}{t_j}
 =\begin{cases}
- L+1/v & v\le v_* ,\\
- L+1+1/v & v>v_* .
+ L+1/v & v\le v_\ast ,\\
+ L+1+1/v & v>v_\ast .
 \end{cases}
 $$
 
 Equality belongs to the lower branch. The phase $c/g$ is represented by $c$ on the preceding scale. The limit is periodic in $\log v$ with period $\log g$.
 
-On the first band, $(2g-1)/g^2\le\sigma\le1$, the ordinary exponent is $g\sigma-1$. For $g=3$ and $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ it is $8$. At $x=3/2$ one uses $L=1$. For $g=2$ and $x=2$, the first step above $\log 2$ has return $4$ through $2\log 2$.
+On the first band, $(2g-1)/g^2\le\sigma\le1$, the ordinary exponent is $g\sigma-1$. For $g=3$ and $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ it is $8$. At $g=3$ and $x=3/2$ one has $L=1$ and $\kappa=1+2/(9\sigma-1)$. For $g=2$ and $x=2$, the first step above $\log 2$ has return $4$ through $2\log 2$.
 
 ## Statements and proof
+
+The general Lean 4 proof uses a formalized finite-place Subspace Theorem. Integer bases also admit an elementary proof.
 
 [ReturnReview/Solution.lean](ReturnReview/Solution.lean) states the results directly in terms of $g,a,b$. The inputs are $2\le g$, $0<b<a$ and coprimality of $a,b$. The library groups the ratio and its bound in `Growth`, and the reduced rational data in `Base`. The proof of Theorem 1.1 uses the full range of $g$ throughout. Figure 1 illustrates $g=3$ at $x=3/2$. The table uses the namespace `LacunaryReturn` unless otherwise indicated.
 
