@@ -11,11 +11,11 @@ $$
 
 has a common denominator. What is the least positive integer $q$ for which multiplying **every term of the infinite sequence** by $q$ brings it within $e^{-t}$ of an integer?
 
-For any rational $x=a/b>1$ in lowest terms and any integer $g\ge2$, write $\|y\|$ for distance to the nearest integer and set
+For any rational $x=a/b>1$ in lowest terms and any integer $g\ge2$, write $\lVert y\rVert$ for distance to the nearest integer and set
 
 $$
-E_x(q)=\sup_{i\ge 0}\|qx^{-g^i}\|,\qquad
-R_x(t)=\min\{q\in\mathbb Z_{\ge1}:E_x(q)\le e^{-t}\}\qquad(t>0).
+E_x(q)=\sup_{i\ge 0}\lVert qx^{-g^i}\rVert,\qquad
+R_x(t)=\min\lbrace q\in\mathbb Z_{\ge1}:E_x(q)\le e^{-t}\rbrace\qquad(t>0).
 $$
 
 As $t\to\infty$, the limit points of $\log R_x(t)/t$ fill an interval $[\kappa,\kappa+1]$. **Its width is always one.** The base and the ratio $g$ determine where the interval lies. For $g=3$ and any integer base it is $[1/2,3/2]$. For the sequence above, Figure 1 plots the limiting value along $t_j=v3^j\log 3$. As $v$ varies, the graph has one jump of height one per period in $\log v$.
