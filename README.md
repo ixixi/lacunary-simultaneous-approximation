@@ -27,6 +27,8 @@ $$
 \liminf_{Q\to\infty}\frac{-\log\min_{1\le q\le Q} E_x(q)}{\log Q}=\frac1{\kappa+1}.
 $$
 
+**Lean 4 formalization.** Lean proves Theorem 1.1, Corollary 1.2, Proposition 2.2 and all four lemmas. The proof for rational bases [applies the formalized Subspace Theorem](LacunaryReturn/Adelic.lean). Integer bases also admit an [elementary proof](LacunaryReturn/Divisor.lean). The proofs assume no unproved external theorem. The [axiom checks](checks/Verify.lean) show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Where the jump occurs
 
 Put $c=g-1$, $\sigma=\log(x)/\log(a)$ and $s_j=(cj+g)/g^{j+1}$. Choose an integer $L\ge0$ with $s_{L+1}\le\sigma\le s_L$. At a shared endpoint either choice gives the same value of
@@ -50,8 +52,6 @@ Equality belongs to the lower branch. The phase $c/g$ is represented by $c$ on t
 On the first band, $(2g-1)/g^2\le\sigma\le1$, the ordinary exponent is $g\sigma-1$. For $g=3$ and $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ it is $8$. At $g=3$ and $x=3/2$ one has $L=1$ and $\kappa=1+2/(9\sigma-1)$. For $g=2$ and $x=2$, the first step above $\log 2$ has return $4$ through $2\log 2$.
 
 ## Statements and proof
-
-The general Lean 4 proof of the return-time and approximation formulas uses a formalized finite-place Subspace Theorem and assumes no unproved external theorem. Integer bases also admit an elementary proof. The [audit](checks/Verify.lean) reports no axioms beyond the standard three, `propext`, `Classical.choice` and `Quot.sound`.
 
 [ReturnReview/Solution.lean](ReturnReview/Solution.lean) states the results directly in terms of $g,a,b$. The inputs are $2\le g$, $0<b<a$ and coprimality of $a,b$. The library groups the ratio and its bound in `Growth`, and the reduced rational data in `Base`. The proof of Theorem 1.1 uses the full range of $g$ throughout. Figure 1 illustrates $g=3$ at $x=3/2$. The table uses the namespace `LacunaryReturn` unless otherwise indicated.
 
