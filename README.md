@@ -2,6 +2,8 @@
 
 [Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · Yuri Odagiri
 
+**Lean 4 formalization.** Lean proves Theorem 1.1, Corollary 1.2, Proposition 2.2 and all four lemmas. The proof for rational bases [applies the formalized Subspace Theorem](LacunaryReturn/Adelic.lean). Integer bases also admit an [elementary proof](LacunaryReturn/Divisor.lean). The proofs assume no unproved external theorem. The [axiom checks](checks/Verify.lean) show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
+
 Every finite prefix of
 
 $$
@@ -26,8 +28,6 @@ $$
 \limsup_{q\to\infty}\frac{-\log E_x(q)}{\log q}=\frac1\kappa,\qquad
 \liminf_{Q\to\infty}\frac{-\log\min_{1\le q\le Q} E_x(q)}{\log Q}=\frac1{\kappa+1}.
 $$
-
-**Lean 4 formalization.** Lean proves Theorem 1.1, Corollary 1.2, Proposition 2.2 and all four lemmas. The proof for rational bases [applies the formalized Subspace Theorem](LacunaryReturn/Adelic.lean). Integer bases also admit an [elementary proof](LacunaryReturn/Divisor.lean). The proofs assume no unproved external theorem. The [axiom checks](checks/Verify.lean) show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Where the jump occurs
 
