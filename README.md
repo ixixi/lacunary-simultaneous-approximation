@@ -51,7 +51,7 @@ On the first band, $(2g-1)/g^2\le\sigma\le1$, the ordinary exponent is $g\sigma-
 
 ## Statements and proof
 
-The general Lean 4 proof uses a formalized finite-place Subspace Theorem. Integer bases also admit an elementary proof.
+The general Lean 4 proof of the return-time and approximation formulas uses a formalized finite-place Subspace Theorem and assumes no unproved external theorem. Integer bases also admit an elementary proof. The [audit](checks/Verify.lean) reports no axioms beyond the standard three, `propext`, `Classical.choice` and `Quot.sound`.
 
 [ReturnReview/Solution.lean](ReturnReview/Solution.lean) states the results directly in terms of $g,a,b$. The inputs are $2\le g$, $0<b<a$ and coprimality of $a,b$. The library groups the ratio and its bound in `Growth`, and the reduced rational data in `Base`. The proof of Theorem 1.1 uses the full range of $g$ throughout. Figure 1 illustrates $g=3$ at $x=3/2$. The table uses the namespace `LacunaryReturn` unless otherwise indicated.
 
@@ -85,7 +85,7 @@ lake env lean checks/Boundary.lean
 lake env lean checks/Verify.lean
 ```
 
-The last command prints the definitions, theorem types and axioms. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`. The main library and solution contain no proof placeholders. The optional comparison uses the separate [Challenge](ReturnReview/Challenge.lean), which imports only mathlib and intentionally leaves its proof blank with one `sorry`. The solution is independent of this file.
+The last command prints the definitions, theorem types and axioms. The main library and solution contain no proof placeholders. The optional comparison uses the separate [Challenge](ReturnReview/Challenge.lean), which imports only mathlib and intentionally leaves its proof blank with one `sorry`. The solution is independent of this file.
 
 ```bash
 lake build ReturnReview.Challenge ReturnReview.Solution
